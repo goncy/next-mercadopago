@@ -1,25 +1,35 @@
 # Credenciales
 
-Las credenciales son las claves, públicas o privadas, que vamos a usar desde nuestra aplicación Next.js para interactuar con Mercado Pago.
+Abrí tu aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app). Antes de copiar una clave, fijate en el **entorno**, no solo en el prefijo: en Checkout Pro con Orders las credenciales de prueba también empiezan con `APP_USR-`.
 
-Las credenciales pueden ser de dos tipos:
+## A mano
 
-- **Credenciales de producción**: Usamos estas credenciales para interactuar con Mercado Pago en un entorno real.
-- **Credenciales de prueba**: Usamos estas credenciales para interactuar con Mercado Pago en un entorno de pruebas.
+En el menú izquierdo, entrá en **Credenciales** y elegí **Prueba** arriba. Si el producto no muestra el selector, entrá directamente en **Credenciales de prueba**. Usá el ícono de copiar junto a cada valor, sin revelar el Access Token.
 
-Una vez hayas ingresado a tu aplicación, vas a encontrar en el panel izquierdo los links a `Credenciales de prueba` y `Credenciales de producción`. Durante la etapa de desarrollo vamos a usar las de prueba.
+![Credenciales de prueba con los botones para copiar Public Key y Access Token](./screenshots/acceso.jpg)
 
-![image](./screenshots/sidebar.jpg)
+Si necesitás el usuario asociado, bajá hasta **Cuenta de prueba**. Para ver también a la compradora, tocá **Administrar cuentas de prueba**.
 
-Pero no todo es tan simple... En algunas integraciones, como `Checkout Bricks`, las credenciales de prueba empiezan con `TEST-` y son de tu propia aplicación.
+![Acceso a Administrar cuentas de prueba debajo de las credenciales](./screenshots/cuenta.jpg)
 
-En otras, como `Checkout Pro`, empiezan con `APP_USR-` y son de una cuenta vendedora de prueba que Mercado Pago crea sola junto con tu aplicación. Debajo de las credenciales, en `Datos de las credenciales de prueba`, vas a ver el usuario y la contraseña de esa cuenta, por si necesitás iniciar sesión con ella.
+Copiá3. Copiá `.env.example` a `.env.local` en la carpeta de tu integración. Completá solo las variables que figuren en ese archivo.
 
-![image](./screenshots/credenciales-prueba.jpg)
+| En Mercado Pago | En Next.js | Dónde se usa |
+| --- | --- | --- |
+| Access Token | `MP_ACCESS_TOKEN` | Solo en el servidor |
+| Public Key | `NEXT_PUBLIC_MP_PUBLIC_KEY` | En el navegador |
+| Client ID | `NEXT_PUBLIC_MP_CLIENT_ID` | Autorización de Marketplace |
+| Client Secret | `MP_CLIENT_SECRET` | Solo en el servidor |
 
-¿Cómo funciona esto? Junto con esa cuenta vendedora, Mercado Pago crea una aplicación a su nombre, llamada `TestApp-…`. Las credenciales de prueba que ves en tu aplicación son las de esa `TestApp-…`. Como su dueña es una cuenta de prueba, todo lo que hagas con ellas usa dinero ficticio. Pasa lo mismo con cualquier aplicación que crees con una cuenta de prueba: aunque digan "de producción", sus credenciales son de prueba. Marketplace usa justamente eso.
+No subas `.env.local` a Git. Si Next.js ya estaba corriendo, reinicialo después de cambiar las variables.
 
-Tenelo en cuenta cuando configures un webhook. Mercado Pago avisa de los pagos a la aplicación dueña de las credenciales que usás. Con las credenciales de prueba de Checkout Pro, esa aplicación es la `TestApp-…`, no la que creaste vos, así que el webhook se configura en la `TestApp-…`. Para eso iniciá sesión en el panel con la cuenta vendedora de prueba, o usá `mercadopago-mcp-test-vendedor` (ver [Las dos cuentas](../mcp/README.md#las-dos-cuentas)).
+### ¿Qué cuenta uso?
+
+- **Checkout Pro con Orders:** desde tu cuenta principal usá **Prueba** para copiar las claves y [configurar el webhook](../webhook/README.md). En **Credenciales → Cuenta de prueba** podés consultar la cuenta asociada. Si seguís los prompts del MCP, la aplicación de la vendedora aparece como `TestApp-…` (ver [Las dos cuentas](../mcp/README.md#las-dos-cuentas)).
+- **Checkout API y Bricks con Payments:** usá las credenciales de prueba de tu aplicación (`TEST-`).
+- **Marketplace y Suscripciones a mano:** si creaste la aplicación con la cuenta vendedora **de prueba**, usá las credenciales de producción de esa aplicación. El dinero sigue siendo ficticio porque la cuenta es de prueba.
+
+Referencia: [Credenciales de Mercado Pago](https://www.mercadopago.com.ar/developers/es/docs/your-integrations/credentials).
 
 ## Con el MCP de Mercado Pago
 

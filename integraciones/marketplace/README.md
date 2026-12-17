@@ -40,22 +40,22 @@ Para probar vas a usar tres sesiones distintas: el creador de contenido para con
 
 Como en este proceso hay 3 partes (Comprador, Vendedor y Marketplace), necesitamos una cuenta de prueba más. Ya teníamos la vendedora (`Seller Test User`), que hace de Marketplace porque es la dueña de la aplicación, y la compradora (`Buyer Test User`). Desde tu cuenta principal, en `Cuentas de prueba`, creá una cuenta nueva de tipo `Vendedor` llamada `Creador de contenido`.
 
-![image](./screenshots/cuentas-de-prueba.jpg)
+![Las tres cuentas: Marketplace, compradora y creador de contenido](./screenshots/cuentas-de-prueba.jpg)
 
 ## Configurando la URL de redirección
 
 En este proceso vamos a hacer que el usario "Creador de contenido" autorice al usuario "Marketplace" a crear pagos en su nombre. Esto se hace mediante OAuth, donde luego de que el usuario "Creador de contenido" autorice la integración, se lo redirigirá a una URL de nuestra aplicación, la cual debemos configurar en Mercado Pago.
 
-En Mercado Pago, dentro del panel de administración de nuestra aplicación en nuestra cuenta de `Marketplace`, vamos a `Configuración de la aplicación` en el menú izquierdo. Iniciá sesión con la cuenta vendedora de prueba (en una ventana de incógnito, si tenés abierta tu cuenta principal) y entrá directo a `https://www.mercadopago.com.ar/developers/panel/app/<App ID>/edit-app`.
+Iniciá sesión con la vendedora de prueba que representa al Marketplace y abrí su aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app). En el menú izquierdo, tocá los tres puntos junto al nombre de la aplicación y elegí **Editar**.
+
+![Menú de la aplicación con los tres puntos y Editar resaltados](./screenshots/editar.jpg)
 
 > [!NOTE]
 > `create_application` del MCP recibe la URL de redirección, pero hoy no la aplica: responde `Redirect URL Not Applied` y deja `https://www.mercadopago.com`. Por eso este paso siempre es a mano.
 
-![image](./screenshots/configuracion-app.jpg)
-
 Abrimos `Configuración avanzada` y en la URL de redireccionamiento vamos a poner la URL de nuestra aplicación (la que tenemos en `APP_URL` en nuestro archivo `.env.local`) y le agregamos `/api/mercadopago/connect` al final. Vamos a ver que hace esa ruta más adelante. Marcamos el captcha y tocamos `Guardar cambios`.
 
-![image](./screenshots/url-redireccion.jpg)
+![Configuración avanzada: URL de redirección de OAuth terminada en /connect](./screenshots/url-redireccion.jpg)
 
 > [!NOTE]
 > Si no se guarda, revisá los errores en `Datos básicos`: el panel no acepta nombres que se parecen a una marca registrada (como los que incluyen `mercadopago`) y pide una descripción.
@@ -262,6 +262,10 @@ const api = {
 Igual que en Checkout Pro, guardamos el texto del mensaje en `description` (hasta 150 caracteres), y los montos, incluida la comisión, van como strings.
 
 ## Volver a la aplicación y recibir notificaciones
+
+En **Configuración de webhooks** de la aplicación del Marketplace, elegí **Order (Mercado Pago)**. Usá `<APP_URL>/api/mercadopago` **sin** `/connect`: esa otra ruta es para OAuth. Si usás las credenciales de producción de la vendedora de prueba, seleccioná **Producción** en esa cuenta.
+
+![Evento Order en la configuración de webhooks del Marketplace](../../configuracion/webhook/screenshots/eventos.jpg)
 
 Como en Checkout Pro, el Route Handler `src/app/api/mercadopago/route.ts` recibe al comprador cuando vuelve de Mercado Pago (`GET`) y las notificaciones del webhook (`POST`):
 

@@ -15,7 +15,7 @@ Usando el MCP de Mercado Pago, prepará este proyecto para desarrollo:
 4. Con mercadopago-mcp-test-vendedor, configurá el webhook en <URL pública>/api/mercadopago para los eventos de Planes y suscripciones, en la aplicación de la vendedora de prueba cuyas credenciales usaste en el paso 3. Si mercadopago-mcp-test-vendedor no está autorizado, pedime que lo autorice con la cuenta vendedora de prueba y esperá.
 ```
 
-El usuario y la contraseña de la vendedora y de la compradora están en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app), en la aplicación, en `Cuentas de prueba`.
+El usuario y la contraseña de la vendedora y de la compradora están en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app), en [Integraciones → Cuentas de prueba](../../configuracion/cuentas-de-prueba/README.md#crear-cuentas-de-prueba).
 
 ## Índice
 
@@ -155,6 +155,10 @@ const api = {
 
 ## Recibir notificaciones
 
+En la aplicación de la vendedora de prueba, [configurá el webhook](../../configuracion/webhook/README.md) con la URL `<APP_URL>/api/mercadopago`. En la lista de eventos, marcá **Planes y suscripciones** y guardá la configuración.
+
+![Casilla Planes y suscripciones en el selector de eventos](./screenshots/planes.jpg)
+
 Tenemos un Route Handler (`src/app/api/mercadopago/route.ts`) definido en nuestra aplicación que se encarga de recibir las notificaciones de Mercado Pago.
 
 ```ts
@@ -186,7 +190,7 @@ En una aplicación real deberíamos verificar la concordancia de la clave secret
 
 ## Probar la integración
 
-Ahora vamos a iniciar sesión con nuestra cuenta de prueba comprador, vamos a ir a la página de inicio de nuestra aplicación y en el formulario de suscripción, vamos a escribir el email de nuestro usuario de la cuenta de prueba comprador de Mercado Pago: `test_user_<número>@testuser.com`, donde `<número>` es el de su usuario `TESTUSER<número>`. Eso nos va a redirigir a Mercado Pago. Completemos el pago y deberíamos ver algo como esto:
+Iniciá sesión con la cuenta compradora de prueba. En el formulario de suscripción, pegá el valor de **E-mail** que figura en [Cuentas de prueba → Buyer Test User](../../configuracion/cuentas-de-prueba/README.md#crear-cuentas-de-prueba). Eso nos va a redirigir a Mercado Pago. Completemos el pago y deberíamos ver algo como esto:
 
 ![image](./screenshots/suscripcion-aprobada.jpg)
 

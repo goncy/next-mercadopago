@@ -10,22 +10,48 @@ Usando el MCP de Mercado Pago, creá una aplicación para pagos online en una in
 
 ## A mano
 
-Vamos a ir a [Mercado Pago Developers](https://www.mercadopago.com.ar/developers/panel/app) y tocamos `Crear aplicación`.
+Entrá a [Integraciones](https://www.mercadopago.com.ar/developers/panel/app) y tocá **Crear aplicación** arriba a la derecha. Si ya tenés una para el producto que querés probar, abrila con la flecha de su fila.
 
-![image](./screenshots/crear-aplicacion.jpg)
+![Gestión de integraciones: Crear aplicación y lista de aplicaciones existentes](./screenshots/crear-aplicacion.jpg)
 
-Elegimos `Crear en el panel de integración`.
+Para seguir a mano, elegí **Crear en el panel de integración**. Si es tu primera aplicación, puede que veas directamente esta pantalla.
 
-![image](./screenshots/crear-opciones.jpg)
+![Opciones de creación: elegí la segunda, Crear en el panel de integración](./screenshots/crear-opciones.jpg)
 
-En "Elegí una solución para integrar" vas a elegir la que quieras integrar (Checkout Bricks está dentro de `Checkout API`). Después, en `Otros datos`, le ponemos un nombre a la aplicación, aceptamos los términos y tocamos `Crear aplicación`.
+En **Elegí una solución para integrar**, seleccioná el producto del ejemplo. Si te pide el **Tipo de API**, elegí según el código que vas a ejecutar:
 
-> [!NOTE]
-> En Checkout Pro te va a preguntar el `Tipo de API`: dejá la opción por defecto, `API de Orders`.
+![Soluciones: Checkout Pro, Checkout API con Bricks y Suscripciones](./screenshots/soluciones.jpg)
 
-![image](./screenshots/app-form.jpg)
+| Ejemplo | Solución | API |
+| --- | --- | --- |
+| Checkout Pro y Marketplace | Checkout Pro | Orders |
+| Checkout API y Checkout Bricks | Checkout API | Payments |
+| Suscripciones | Suscripciones | No aplica |
 
-Una vez creada la aplicación vamos a ser redirigidos a la pantalla de integración.
+<details>
+<summary>¿Estás siguiendo Checkout API o Bricks?</summary>
+
+En **Otros datos → Tipo de API**, cambiá **API de Orders** (la opción inicial) por **API de Payments**. Los ejemplos de este repositorio usan Payments.
+
+![Selector de API con Payments resaltado](./screenshots/payments.jpg)
+
+</details>
+
+En **Otros datos**, revisá el nombre sugerido o escribí uno propio, aceptá los términos y tocá **Crear aplicación**.
+
+![Formulario de Checkout Pro con API de Orders, nombre y aceptación de términos](./screenshots/app-form.jpg)
+
+## Cómo orientarte en el panel
+
+Si Mercado Pago te pide validar tu identidad, escaneá el QR desde la app. Si aparece **Conocé el Panel del desarrollador**, podés elegir **Empezar** para recorrerlo o **Saltar** para ir a la integración.
+
+En **Inicio**, elegí **Prueba**. En las aplicaciones con Orders, las [credenciales](../credenciales/README.md) y la [tarjeta de prueba](../cuentas-de-prueba/README.md#tarjetas-de-prueba) aparecen a la derecha o debajo de las pestañas, según el ancho de la ventana.
+
+Para [configurar las notificaciones](../webhook/README.md), usá **Configuración de webhooks** en el menú izquierdo. La pestaña **Webhooks** del centro muestra los envíos.
+
+![Configuración de webhooks en el menú lateral y Webhooks en las pestañas de Inicio](./screenshots/inicio.jpg)
+
+Más sobre el [panel](https://www.mercadopago.com.ar/developers/es/docs/your-integrations/dashboard) y de [Inicio](https://www.mercadopago.com.ar/developers/es/docs/your-integrations/application-details) de Mercado Pago.
 
 ---
 
