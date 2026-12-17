@@ -16,7 +16,7 @@ Usando el MCP de Mercado Pago, mostrame las últimas notificaciones de mi aplica
 
 ## A mano
 
-Vamos a ir a [Mercado Pago](https://www.mercadopago.com.ar/developers/panel/app) e ingresamos a la aplicación de la cual queremos recibir notificaciones. Tiene que ser la aplicación dueña de las credenciales que usás en `.env.local`: si son las credenciales de prueba de Checkout Pro, es la aplicación `TestApp-…` de la cuenta vendedora de prueba, así que iniciá sesión con esa cuenta. Luego seleccionamos la sección de `Webhooks` del panel izquierdo y clickeamos el botón de `Configurar notificaciones`:
+Para Checkout Pro, abrí tu aplicación en [Mercado Pago Developers](https://www.mercadopago.com.ar/developers/panel/app), seleccioná `Prueba` y entrá a `Configuración de webhooks`. Para las demás integraciones, buscá `Webhooks` en el menú izquierdo de la aplicación que usa tus credenciales.
 
 ![image](./screenshots/config.jpg)
 

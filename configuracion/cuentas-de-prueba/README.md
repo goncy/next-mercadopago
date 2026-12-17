@@ -2,6 +2,8 @@
 
 Las cuentas de prueba son importantes durante el periodo de desarrollo ya que como estamos manejando dinero, las interacciones de nuestra aplicación deberían ser entre cuentas de prueba con dinero ficticio.
 
+Para [probar Checkout Pro](../../integraciones/checkout-pro/README.md#probar-la-integración) no hace falta crear cuentas: en `Inicio` seleccioná `Prueba` y usá la tarjeta que aparece a la derecha.
+
 ## Índice
 
 - [Crear cuentas de prueba](#crear-cuentas-de-prueba)

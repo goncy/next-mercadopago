@@ -15,12 +15,12 @@ En cada paso que se puede hacer con el MCP vas a encontrar dos opciones: seguir 
 
 ## Las dos cuentas
 
-Vas a configurar el MCP dos veces, con la misma URL y una cuenta distinta en cada una:
+Configurá el MCP con tu cuenta principal. Solo para Marketplace y Suscripciones vas a usar también la cuenta vendedora de prueba:
 
 - `mercadopago-mcp-principal`, con **tu cuenta principal**: crea las aplicaciones productivas, interactúa con tus cuentas de prueba (por ejemplo, para cargarle saldo a la compradora) y completa las credenciales de prueba en tu proyecto. Lo usan todas las integraciones.
 - `mercadopago-mcp-test-vendedor`, con **tu cuenta vendedora de prueba**: crea y configura las aplicaciones del entorno de prueba, como sus webhooks. Solo lo usan las integraciones que lo traen en su `.mcp.json`.
 
-Cada MCP solo puede modificar las aplicaciones de la cuenta con la que lo autorizaste. En Checkout Pro y Suscripciones, las credenciales de prueba que trae el MCP son de una aplicación de la vendedora, así que todo lo que se configura en esa aplicación pasa por `mercadopago-mcp-test-vendedor`.
+Cada MCP solo puede modificar las aplicaciones de la cuenta con la que lo autorizaste. En Suscripciones, las credenciales de prueba que trae el MCP son de una aplicación de la vendedora, así que todo lo que se configura en esa aplicación pasa por `mercadopago-mcp-test-vendedor`.
 
 La cuenta compradora no necesita un MCP: solo la usás para pagar en el navegador.
 
