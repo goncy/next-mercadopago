@@ -1,6 +1,6 @@
 # Credenciales
 
-Abrí tu aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app). Antes de copiar una clave, fijate en el **entorno**, no solo en el prefijo: en Checkout Pro con Orders las credenciales de prueba también empiezan con `APP_USR-`.
+Abrí tu aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app).
 
 ## A mano
 
