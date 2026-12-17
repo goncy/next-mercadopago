@@ -265,7 +265,7 @@ Igual que en Checkout Pro, guardamos el texto del mensaje en `description` (hast
 
 En **Configuración de webhooks** de la aplicación del Marketplace, elegí **Order (Mercado Pago)**. Usá `<APP_URL>/api/mercadopago` **sin** `/connect`: esa otra ruta es para OAuth. Si usás las credenciales de producción de la vendedora de prueba, seleccioná **Producción** en esa cuenta.
 
-![Evento Order en la configuración de webhooks del Marketplace](../../configuracion/webhook/screenshots/eventos.jpg)
+![Evento Order en la configuración de webhooks del Marketplace](../../configuracion/webhook/screenshots/config.jpg)
 
 Como en Checkout Pro, el Route Handler `src/app/api/mercadopago/route.ts` recibe al comprador cuando vuelve de Mercado Pago (`GET`) y las notificaciones del webhook (`POST`):
 

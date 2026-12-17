@@ -42,8 +42,6 @@ Marcá solo el evento de tu integración. En Checkout Pro, elegí **Order (Merca
 
 Bajá hasta el final y tocá **Guardar**. Si volvés a **Eventos configurados**, comprobá la URL y el evento. No hace falta generar una nueva firma.
 
-![Botones Guardar y Simular notificación al pie del formulario](./screenshots/guardar.jpg)
-
 Si tu producto muestra **Webhooks → Configurar notificaciones**, elegí ahí el modo, la URL y el evento, y tocá **Guardar configuración**.
 
 > [!NOTE]

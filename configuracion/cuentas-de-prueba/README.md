@@ -21,8 +21,6 @@ El MCP no muestra las contraseñas. Para consultarlas o crear una cuenta a mano,
 
 Con tu cuenta principal, entrá a [Integraciones](https://www.mercadopago.com.ar/developers/panel/app) y elegí **Cuentas de prueba** en el menú izquierdo, antes de abrir una aplicación.
 
-![Gestión de integraciones con Cuentas de prueba resaltado en el menú izquierdo](./screenshots/acceso.jpg)
-
 Si ya estás dentro de una integración con Orders, también podés entrar desde **Inicio → Recursos → Cuentas de prueba** o **Credenciales → Cuenta de prueba → Administrar cuentas de prueba**.
 
 Buscá una vendedora y una compradora del mismo país. Si ya aparecen `Seller Test User` y `Buyer Test User`, reutilizalas. Si falta alguna, tocá **Crear cuenta de prueba**.

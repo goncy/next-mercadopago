@@ -10,9 +10,7 @@ En el menú izquierdo, entrá en **Credenciales** y elegí **Prueba** arriba. Si
 
 Si necesitás el usuario asociado, bajá hasta **Cuenta de prueba**. Para ver también a la compradora, tocá **Administrar cuentas de prueba**.
 
-![Acceso a Administrar cuentas de prueba debajo de las credenciales](./screenshots/cuenta.jpg)
-
-Copiá3. Copiá `.env.example` a `.env.local` en la carpeta de tu integración. Completá solo las variables que figuren en ese archivo.
+Copiá `.env.example` a `.env.local` en la carpeta de tu integración. Completá solo las variables que figuren en ese archivo.
 
 | En Mercado Pago | En Next.js | Dónde se usa |
 | --- | --- | --- |
