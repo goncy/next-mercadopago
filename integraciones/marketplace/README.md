@@ -14,8 +14,8 @@ Podés preparar todo de dos formas:
 ```text
 Usando el MCP de Mercado Pago, prepará este proyecto para desarrollo:
 1. Con mercadopago-mcp-principal, asegurate de tener una cuenta de prueba vendedora y una compradora (creálas si no existen), cargale 10000 de saldo a la compradora y mostrame su usuario.
-2. Con mercadopago-mcp-vendedor, creá una aplicación de Checkout Pro llamada <tu usuario>-next-marketplace con la URL de redirección <URL pública>/api/mercadopago/connect. Mostrame el resumen antes de crearla. Si mercadopago-mcp-vendedor no está autorizado, pedime que lo autorice con la cuenta vendedora de prueba y esperá. Si la respuesta dice que la URL de redirección no se aplicó, pasame el link https://www.mercadopago.com.ar/developers/panel/app/<App ID>/edit-app y la URL que tengo que pegar en `Configuración avanzada`, y esperá a que te avise que la guardé.
-3. Con mercadopago-mcp-vendedor, configurá el webhook de esa aplicación en <URL pública>/api/mercadopago, en producción y en prueba, para el evento Order (Mercado Pago).
+2. Con mercadopago-mcp-test-vendedor, creá una aplicación de Checkout Pro llamada <tu usuario>-next-marketplace con la URL de redirección <URL pública>/api/mercadopago/connect. Mostrame el resumen antes de crearla. Si mercadopago-mcp-test-vendedor no está autorizado, pedime que lo autorice con la cuenta vendedora de prueba y esperá. Si la respuesta dice que la URL de redirección no se aplicó, pasame el link https://www.mercadopago.com.ar/developers/panel/app/<App ID>/edit-app y la URL que tengo que pegar en `Configuración avanzada`, y esperá a que te avise que la guardé.
+3. Con mercadopago-mcp-test-vendedor, configurá el webhook de esa aplicación en <URL pública>/api/mercadopago, en producción y en prueba, para el evento Order (Mercado Pago).
 4. Copiá .env.example a .env.local. Completá MP_ACCESS_TOKEN con el access token de producción de esa aplicación, NEXT_PUBLIC_MP_CLIENT_ID y MP_CLIENT_SECRET con su Client ID y su Client Secret, y APP_URL con <URL pública>. No me muestres las credenciales y no agregues el archivo a git.
 ```
 
@@ -323,7 +323,7 @@ const api = {
 
 El webhook es distinto: lo llama el servidor de Mercado Pago, que no tiene esa cookie, y con nuestro access token (el del Marketplace) Mercado Pago no nos deja obtener un pago que es del creador de contenido (responde `order_not_found`). Pero tampoco hace falta: el webhook solo invalida los mensajes, y `list` los vuelve a buscar en Mercado Pago con el token del creador de contenido, que solo devuelve los pagos procesados. Una notificación inventada no puede agregar un mensaje que no se pagó.
 
-Las notificaciones de los pagos que creamos con el token del creador de contenido llegan al webhook de nuestra aplicación (la del Marketplace). El webhook se [configura en el panel](../../configuracion/webhook/README.md) de la aplicación, con la cuenta vendedora de prueba, con el evento `Order (Mercado Pago)` y la URL `<APP_URL>/api/mercadopago`. También lo podés configurar con `mercadopago-mcp-vendedor`, como en el paso 3 del prompt.
+Las notificaciones de los pagos que creamos con el token del creador de contenido llegan al webhook de nuestra aplicación (la del Marketplace). El webhook se [configura en el panel](../../configuracion/webhook/README.md) de la aplicación, con la cuenta vendedora de prueba, con el evento `Order (Mercado Pago)` y la URL `<APP_URL>/api/mercadopago`. También lo podés configurar con `mercadopago-mcp-test-vendedor`, como en el paso 3 del prompt.
 
 ## Listar los mensajes del creador de contenido
 

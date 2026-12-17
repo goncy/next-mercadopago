@@ -12,7 +12,7 @@ Usando el MCP de Mercado Pago, prepará este proyecto para desarrollo:
 1. Con mercadopago-mcp-principal, creá una aplicación de Suscripciones llamada <tu usuario>-next-mercadopago-suscripciones. Mostrame el resumen antes de crearla.
 2. Cargale 10000 de saldo a la cuenta de prueba compradora que se creó con la aplicación y mostrame su usuario.
 3. Copiá .env.example a .env.local. Completá MP_ACCESS_TOKEN con el access token de prueba y APP_URL con <URL pública>. No me muestres las credenciales y no agregues el archivo a git.
-4. Con mercadopago-mcp-vendedor, configurá el webhook en <URL pública>/api/mercadopago para los eventos de Planes y suscripciones, en la aplicación de la vendedora de prueba cuyas credenciales usaste en el paso 3. Si mercadopago-mcp-vendedor no está autorizado, pedime que lo autorice con la cuenta vendedora de prueba y esperá.
+4. Con mercadopago-mcp-test-vendedor, configurá el webhook en <URL pública>/api/mercadopago para los eventos de Planes y suscripciones, en la aplicación de la vendedora de prueba cuyas credenciales usaste en el paso 3. Si mercadopago-mcp-test-vendedor no está autorizado, pedime que lo autorice con la cuenta vendedora de prueba y esperá.
 ```
 
 El usuario y la contraseña de la vendedora y de la compradora están en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app), en la aplicación, en `Cuentas de prueba`.

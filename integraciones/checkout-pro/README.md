@@ -170,10 +170,10 @@ Pero si el comprador cierra la pestaña antes de volver, nunca nos enteramos. Pa
 > [!IMPORTANT]
 > Las notificaciones llegan a la aplicación dueña de las credenciales con las que creamos el pago, no a la que creaste vos. Las credenciales de prueba de Checkout Pro son las credenciales de producción de una aplicación `TestApp-…` que Mercado Pago crea en la cuenta vendedora de prueba, así que el webhook se configura en esa aplicación. Si no lo configurás, el mensaje igual aparece gracias a la vuelta del comprador.
 
-Para configurarlo con el MCP necesitás `mercadopago-mcp-vendedor` [autorizado con la cuenta vendedora de prueba](../../configuracion/mcp/README.md#autorizar-la-cuenta-vendedora-de-prueba). Después copiá este prompt en tu agente:
+Para configurarlo con el MCP necesitás `mercadopago-mcp-test-vendedor` [autorizado con la cuenta vendedora de prueba](../../configuracion/mcp/README.md#autorizar-la-cuenta-vendedora-de-prueba). Después copiá este prompt en tu agente:
 
 ```text
-Usando el MCP de Mercado Pago, buscá con mercadopago-mcp-principal la aplicación de prueba de la vendedora que da las credenciales de prueba de mi aplicación de Checkout Pro (el "seller app ID"). Con mercadopago-mcp-vendedor, configurá el webhook de esa aplicación en <APP_URL>/api/mercadopago (tomá APP_URL de .env.local), en producción y en prueba, para el evento Order (Mercado Pago).
+Usando el MCP de Mercado Pago, buscá con mercadopago-mcp-principal la aplicación de prueba de la vendedora que da las credenciales de prueba de mi aplicación de Checkout Pro (el "seller app ID"). Con mercadopago-mcp-test-vendedor, configurá el webhook de esa aplicación en <APP_URL>/api/mercadopago (tomá APP_URL de .env.local), en producción y en prueba, para el evento Order (Mercado Pago).
 ```
 
 A mano, iniciá sesión en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app) con la cuenta vendedora de prueba, abrí la aplicación `TestApp-…` y seguí la guía de [webhooks](../../configuracion/webhook/README.md).
