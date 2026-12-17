@@ -155,7 +155,7 @@ const api = {
 
 ## Recibir notificaciones
 
-En la aplicación de la vendedora de prueba, [configurá el webhook](../../configuracion/webhook/README.md) con la URL `<APP_URL>/api/mercadopago`. En la lista de eventos, marcá **Planes y suscripciones** y guardá la configuración.
+En [Configuración de webhooks](../../configuracion/webhook/README.md), marcá **Planes y suscripciones**.
 
 ![Casilla Planes y suscripciones en el selector de eventos](./screenshots/planes.jpg)
 

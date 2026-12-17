@@ -263,10 +263,6 @@ Igual que en Checkout Pro, guardamos el texto del mensaje en `description` (hast
 
 ## Volver a la aplicación y recibir notificaciones
 
-En **Configuración de webhooks** de la aplicación del Marketplace, elegí **Order (Mercado Pago)**. Usá `<APP_URL>/api/mercadopago` **sin** `/connect`: esa otra ruta es para OAuth. Si usás las credenciales de producción de la vendedora de prueba, seleccioná **Producción** en esa cuenta.
-
-![Evento Order en la configuración de webhooks del Marketplace](../../configuracion/webhook/screenshots/config.jpg)
-
 Como en Checkout Pro, el Route Handler `src/app/api/mercadopago/route.ts` recibe al comprador cuando vuelve de Mercado Pago (`GET`) y las notificaciones del webhook (`POST`):
 
 ```ts
@@ -328,6 +324,8 @@ const api = {
 El webhook es distinto: lo llama el servidor de Mercado Pago, que no tiene esa cookie, y con nuestro access token (el del Marketplace) Mercado Pago no nos deja obtener un pago que es del creador de contenido (responde `order_not_found`). Pero tampoco hace falta: el webhook solo invalida los mensajes, y `list` los vuelve a buscar en Mercado Pago con el token del creador de contenido, que solo devuelve los pagos procesados. Una notificación inventada no puede agregar un mensaje que no se pagó.
 
 Las notificaciones de los pagos que creamos con el token del creador de contenido llegan al webhook de nuestra aplicación (la del Marketplace). El webhook se [configura en el panel](../../configuracion/webhook/README.md) de la aplicación, con la cuenta vendedora de prueba, con el evento `Order (Mercado Pago)` y la URL `<APP_URL>/api/mercadopago`. También lo podés configurar con `mercadopago-mcp-test-vendedor`, como en el paso 3 del prompt.
+
+![Evento Order en la configuración de webhooks del Marketplace](../../configuracion/webhook/screenshots/config.jpg)
 
 ## Listar los mensajes del creador de contenido
 

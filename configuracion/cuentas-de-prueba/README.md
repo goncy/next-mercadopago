@@ -21,11 +21,7 @@ El MCP no muestra las contraseñas. Para consultarlas o crear una cuenta a mano,
 
 Con tu cuenta principal, entrá a [Integraciones](https://www.mercadopago.com.ar/developers/panel/app) y elegí **Cuentas de prueba** en el menú izquierdo, antes de abrir una aplicación.
 
-Si ya estás dentro de una integración con Orders, también podés entrar desde **Inicio → Recursos → Cuentas de prueba** o **Credenciales → Cuenta de prueba → Administrar cuentas de prueba**.
-
 Buscá una vendedora y una compradora del mismo país. Si ya aparecen `Seller Test User` y `Buyer Test User`, reutilizalas. Si falta alguna, tocá **Crear cuenta de prueba**.
-
-En **Buyer Test User**, copiá **E-mail** para pagar como invitado. Si vas a iniciar sesión, usá **Usuario** y **Contraseña**. El **Código de verificación** está en la misma tarjeta.
 
 ![Cuentas de prueba con el e-mail de la compradora resaltado y los datos ocultos](./screenshots/cuentas.jpg)
 
@@ -59,20 +55,15 @@ En una aplicación con Orders, elegí **Prueba → Inicio**. Buscá **Tarjeta de
 
 ![Tarjeta de prueba con selectores de marca y estado del pago y titular APRO](./screenshots/tarjeta.jpg)
 
-Si tu integración muestra **Tarjetas de prueba** en el menú, entrá ahí o consultá las [tarjetas por país](https://www.mercadopago.com.ar/developers/es/docs/your-integrations/test/cards). El nombre del titular define el resultado que querés simular:
+Usá `APRO` como titular para un pago aprobado, `OTHE` para uno rechazado o `CONT` para uno pendiente.
 
-| Titular | Resultado |
-| --- | --- |
-| `APRO` | Aprobado |
-| `OTHE` | Rechazado |
-| `CONT` | Pendiente |
+> [!TIP]
+> En mi experiencia la tarjeta de Visa es la que mejor funciona.
 
 Si pagás con tarjeta sin iniciar sesión (como invitado) y la vendedora es una cuenta de prueba, en `E-mail para comprobante` poné el e-mail de la cuenta compradora de prueba. Copialo desde **Cuentas de prueba → Buyer Test User → E-mail**. Con cualquier otro e-mail, Mercado Pago rechaza el pago con "Una de las partes con la que intentás hacer el pago es de prueba", porque la vendedora es de prueba y el comprador no.
 
 > [!NOTE]
 > Cuando el pago lleva una comisión de Marketplace (`marketplace_fee`), en nuestras pruebas pagar como invitado con una tarjeta de prueba fallaba con "No pudimos procesar tu pago". Iniciando sesión con la compradora de prueba y pagando con dinero disponible, el pago se aprueba.
-
-Referencia: [Cuentas de prueba de Mercado Pago](https://www.mercadopago.com.ar/developers/es/docs/your-integrations/test/accounts).
 
 ---
 

@@ -167,18 +167,11 @@ Cuando el pago se aprueba, Mercado Pago redirige al comprador a `success_url` y 
 
 Pero si el comprador cierra la pestaña antes de volver, nunca nos enteramos. Para eso está el webhook: Mercado Pago le avisa a nuestro servidor de cada cambio en el pago, aunque el comprador no vuelva. El webhook se [configura en el panel](../../configuracion/webhook/README.md) con el evento `Order (Mercado Pago)` y la URL `<APP_URL>/api/mercadopago`.
 
-**A mano:** abrí tu aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app) con tu cuenta principal. Entrá en **Configuración de webhooks → Prueba**. Si ya hay eventos configurados, tocá **Editar**. Pegá la URL completa, marcá **Order (Mercado Pago)** y tocá **Guardar**.
+**A mano:** en tu cuenta principal, entrá en **Configuración de webhooks → Prueba**. Si ya hay eventos configurados, tocá **Editar**.
 
 ![Configuración de webhooks de Checkout Pro en Prueba con Order seleccionado](../../configuracion/webhook/screenshots/config.jpg)
 
-Después de pagar, revisá **Inicio → Prueba → Webhooks**. Buscá la orden y abrí la fila para [comprobar la entrega](../../configuracion/webhook/README.md#4-comprobá-la-entrega). Que aparezca el mensaje en la aplicación no demuestra que llegó el webhook: también puede haberlo actualizado la vuelta del comprador.
-
-<details>
-<summary>Ver un ejemplo del historial de Webhooks</summary>
-
-![Historial de envíos de Webhooks con estado HTTP y acción por orden](../../configuracion/webhook/screenshots/historial.jpg)
-
-</details>
+Después de pagar, [comprobá la entrega](../../configuracion/webhook/README.md#comprobar-la-entrega) en **Inicio → Webhooks**.
 
 Para configurarlo con el MCP necesitás `mercadopago-mcp-test-vendedor` [autorizado con la cuenta vendedora de prueba](../../configuracion/mcp/README.md#autorizar-la-cuenta-vendedora-de-prueba). Después copiá este prompt en tu agente:
 
@@ -264,7 +257,7 @@ Cuando el pago se aprueba, Mercado Pago nos devuelve solo a la aplicación, que 
 
 ![Mensaje publicado después del pago](./screenshots/mensaje-pagado.jpg)
 
-En **Inicio → Prueba → Pagos de prueba**, buscá el monto y el estado **Procesado**. Para consultar la entrega de notificaciones, cambiá a la pestaña **Webhooks**.
+En **Inicio → Prueba → Pagos de prueba**, verificá que figure como **Procesado**.
 
 ![Pago procesado en Pagos de prueba, junto a la pestaña Webhooks](../../configuracion/webhook/screenshots/pagos.jpg)
 
