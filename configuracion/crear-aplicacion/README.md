@@ -1,8 +1,6 @@
 # Crear aplicación de Mercado Pago
 
-En este documento vamos a ver como crear una aplicación en Mercado Pago para luego usar en nuestra aplicación Next.js. Cada aplicación de Mercado Pago tiene un conjunto de credenciales, configuraciones y nos permite configurar notificaciones de eventos relacionados con transacciones.
-
-Podés hacerlo de dos formas: **a mano**, siguiendo los pasos de abajo, o **con el MCP de Mercado Pago**: [configurá el MCP](../mcp/README.md) y copiá este prompt en tu agente.
+Podés crearla [a mano](#a-mano) o usar este prompt con el [MCP de Mercado Pago](../mcp/README.md):
 
 ```text
 Usando el MCP de Mercado Pago, creá una aplicación para pagos online en una integración propia. Producto: <Checkout Pro | Checkout Bricks | Suscripciones | Checkout API>. Nombre: <tu usuario>-next-mercadopago. Mostrame el resumen antes de crearla.
@@ -10,22 +8,23 @@ Usando el MCP de Mercado Pago, creá una aplicación para pagos online en una in
 
 ## A mano
 
-Vamos a ir a [Mercado Pago Developers](https://www.mercadopago.com.ar/developers/panel/app) y tocamos `Crear aplicación`.
+Entrá a [Integraciones](https://www.mercadopago.com.ar/developers/panel/app) y tocá **Crear aplicación**.
 
-![image](./screenshots/crear-aplicacion.jpg)
+![Gestión de integraciones: Crear aplicación y lista de aplicaciones existentes](./screenshots/crear-aplicacion.jpg)
 
-Elegimos `Crear en el panel de integración`.
+Elegí **Crear en el panel de integración**.
 
-![image](./screenshots/crear-opciones.jpg)
+![Opciones de creación: elegí la segunda, Crear en el panel de integración](./screenshots/crear-opciones.jpg)
 
-En "Elegí una solución para integrar" vas a elegir la que quieras integrar (Checkout Bricks está dentro de `Checkout API`). Después, en `Otros datos`, le ponemos un nombre a la aplicación, aceptamos los términos y tocamos `Crear aplicación`.
+Elegí la solución que vas a integrar. Para Bricks, seleccioná **Checkout API**. Para Marketplace, **Checkout Pro**.
 
-> [!NOTE]
-> En Checkout Pro te va a preguntar el `Tipo de API`: dejá la opción por defecto, `API de Orders`.
+![Soluciones: Checkout Pro, Checkout API con Bricks y Suscripciones](./screenshots/soluciones.jpg)
 
-![image](./screenshots/app-form.jpg)
+En **Otros datos**, dejá **API de Orders** para Checkout Pro o elegí [**API de Payments**](./screenshots/payments.jpg) para Checkout API y Bricks.
 
-Una vez creada la aplicación vamos a ser redirigidos a la pantalla de integración.
+Revisá el nombre, aceptá los términos y tocá **Crear aplicación**.
+
+![Formulario de Checkout Pro con API de Orders, nombre y aceptación de términos](./screenshots/app-form.jpg)
 
 ---
 

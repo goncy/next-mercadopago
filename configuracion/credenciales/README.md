@@ -1,25 +1,14 @@
 # Credenciales
 
-Las credenciales son las claves, públicas o privadas, que vamos a usar desde nuestra aplicación Next.js para interactuar con Mercado Pago.
+Abrí tu aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app).
 
-Las credenciales pueden ser de dos tipos:
+## A mano
 
-- **Credenciales de producción**: Usamos estas credenciales para interactuar con Mercado Pago en un entorno real.
-- **Credenciales de prueba**: Usamos estas credenciales para interactuar con Mercado Pago en un entorno de pruebas.
+En **Credenciales**, elegí **Prueba** y copiá las claves que pide tu `.env.example`. Si no ves el selector, entrá en **Credenciales de prueba**.
 
-Una vez hayas ingresado a tu aplicación, vas a encontrar en el panel izquierdo los links a `Credenciales de prueba` y `Credenciales de producción`. Durante la etapa de desarrollo vamos a usar las de prueba.
+![Credenciales de prueba con los botones para copiar Public Key y Access Token](./screenshots/acceso.jpg)
 
-![image](./screenshots/sidebar.jpg)
-
-Pero no todo es tan simple... En algunas integraciones, como `Checkout Bricks`, las credenciales de prueba empiezan con `TEST-` y son de tu propia aplicación.
-
-En otras, como `Checkout Pro`, empiezan con `APP_USR-` y son de una cuenta vendedora de prueba que Mercado Pago crea sola junto con tu aplicación. Debajo de las credenciales, en `Datos de las credenciales de prueba`, vas a ver el usuario y la contraseña de esa cuenta, por si necesitás iniciar sesión con ella.
-
-![image](./screenshots/credenciales-prueba.jpg)
-
-¿Cómo funciona esto? Junto con esa cuenta vendedora, Mercado Pago crea una aplicación a su nombre, llamada `TestApp-…`. Las credenciales de prueba que ves en tu aplicación son las de esa `TestApp-…`. Como su dueña es una cuenta de prueba, todo lo que hagas con ellas usa dinero ficticio. Pasa lo mismo con cualquier aplicación que crees con una cuenta de prueba: aunque digan "de producción", sus credenciales son de prueba. Marketplace usa justamente eso.
-
-Tenelo en cuenta cuando configures un webhook. Mercado Pago avisa de los pagos a la aplicación dueña de las credenciales que usás. Con las credenciales de prueba de Checkout Pro, esa aplicación es la `TestApp-…`, no la que creaste vos, así que el webhook se configura en la `TestApp-…`. Para eso iniciá sesión en el panel con la cuenta vendedora de prueba, o usá `mercadopago-mcp-test-vendedor` (ver [Las dos cuentas](../mcp/README.md#las-dos-cuentas)).
+Si creaste la aplicación con la cuenta vendedora de prueba, usá las credenciales de producción de esa cuenta.
 
 ## Con el MCP de Mercado Pago
 

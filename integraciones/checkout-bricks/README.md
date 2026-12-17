@@ -217,11 +217,11 @@ Así, si el pago se rechaza también lo vemos, con su estado `rejected`.
 
 ## Probar la integración
 
-Ahora vamos a nuestra aplicación, cargamos un mensaje, llenamos el formulario con los datos que tenemos en `Tarjetas de prueba` en nuestra aplicación de Mercado Pago y presionamos `Pagar`. Después de unos segundos deberíamos ver nuestro mensaje en `Último pago`, con su estado.
+Ahora vamos a nuestra aplicación, cargamos un mensaje, llenamos el formulario con los datos de una [tarjeta de prueba](../../configuracion/cuentas-de-prueba/README.md#tarjetas-de-prueba) y presionamos `Pagar`. Después de unos segundos deberíamos ver nuestro mensaje en `Último pago`, con su estado.
 
 ## Consideraciones
 
-Siempre asegurate de validar los montos y estado de los pagos. En una aplicación real no estaría de más [configurar un webhook para recibir notificaciones](../../configuracion/webhook/README.md) sobre los pagos de tu aplicación para tener más control sobre el estado y validez de los pagos. Podés ver un ejemplo de como [recibir notificaciones de un webhook de pago](../checkout-pro/README.md#recibir-notificaciones) en la sección de Checkout Pro.
+Siempre asegurate de validar los montos y estado de los pagos. En una aplicación real no estaría de más [configurar un webhook para recibir notificaciones](../../configuracion/webhook/README.md) sobre los pagos de tu aplicación para tener más control sobre el estado y validez de los pagos. Podés ver un ejemplo de como [recibir notificaciones de un webhook de pago](../checkout-pro/README.md#volver-a-la-aplicación-y-recibir-notificaciones) en la sección de Checkout Pro.
 
 ---
 

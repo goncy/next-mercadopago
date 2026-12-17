@@ -55,7 +55,7 @@ Si tu agente no lee `.mcp.json`, agregá esta configuración en el archivo de se
 
 Hacé este paso cuando el prompt de la integración te lo pida: para ese momento la cuenta vendedora de prueba ya existe.
 
-1. Entrá al [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app) con tu cuenta principal, abrí la aplicación y andá a `Cuentas de prueba`. Copiá el usuario y la contraseña de la cuenta vendedora.
+1. Entrá al [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app) con tu cuenta principal. En el menú de **Integraciones**, abrí [Cuentas de prueba](../cuentas-de-prueba/README.md#crear-cuentas-de-prueba). Copiá el usuario y la contraseña de la cuenta vendedora.
 2. Abrí una ventana de incógnito, así no se mezcla con tu sesión principal.
 3. Iniciá la conexión de `mercadopago-mcp-test-vendedor` desde tu agente y abrí el link de autorización en la ventana de incógnito.
 4. Iniciá sesión con el usuario y la contraseña de la vendedora y autorizá la conexión.

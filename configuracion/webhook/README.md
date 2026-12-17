@@ -16,19 +16,48 @@ Usando el MCP de Mercado Pago, mostrame las últimas notificaciones de mi aplica
 
 ## A mano
 
-Vamos a ir a [Mercado Pago](https://www.mercadopago.com.ar/developers/panel/app) e ingresamos a la aplicación de la cual queremos recibir notificaciones. Tiene que ser la aplicación dueña de las credenciales que usás en `.env.local`: si son las credenciales de prueba de Checkout Pro, es la aplicación `TestApp-…` de la cuenta vendedora de prueba, así que iniciá sesión con esa cuenta. Luego seleccionamos la sección de `Webhooks` del panel izquierdo y clickeamos el botón de `Configurar notificaciones`:
+Abrí tu aplicación en [Integraciones](https://www.mercadopago.com.ar/developers/panel/app) y entrá en **Configuración de webhooks**.
 
-![image](./screenshots/config.jpg)
+![Configuración de webhooks en el menú izquierdo y Webhooks en las pestañas de Inicio](./screenshots/inicio.jpg)
 
-Seleccioná el entorno del cual quieras recibir notificaciones (recordá que si estás en una cuenta de prueba, posiblemente quieras seleccionar `Modo productivo`) y en la URL de ese entorno, pegamos la URL que tenemos en `APP_URL` dentro de nuestro archivo `.env.local` (la que obtuvimos cuando expusimos nuestro puerto local más arriba) y le agregamos el endpoint al que queremos que nos llegen las notificaciones. Por ejemplo, en este tutorial, las notificaciones las recibo en `/api/mercadopago`. Seleccionamos los eventos que queremos recibir (Checkout Pro usa `Order (Mercado Pago)`, Checkout API y Bricks usan `Pagos` y Suscripciones usa `Planes y suscripciones`) y le damos a `Guardar configuración`:
+Elegí **Prueba** para Checkout Pro. Si usás las credenciales de producción de una cuenta de prueba, elegí **Producción**. Si ya hay eventos configurados, tocá **Editar**.
 
-![image](./screenshots/save-config.jpg)
+![Resumen del webhook con el botón Editar arriba a la derecha](./screenshots/resumen.jpg)
 
-Si vamos a `Simular notificación`, elegimos el tipo de evento y tocamos `Enviar prueba`, deberíamos ver un mensaje similar a este indicando de que hubo un error (ya que el pago no existe) y también deberíamos ver un log en la terminal de nuestro equipo local incluyendo información sobre la notificación.
+Pegá la URL de `APP_URL` seguida de `/api/mercadopago`, marcá el evento y tocá **Guardar**.
 
-![image](./screenshots/test-webhook.jpg)
+- Checkout Pro y Marketplace: **Order (Mercado Pago)**.
+- Checkout API y Bricks: **Pagos**.
+- Suscripciones: **Planes y suscripciones**.
 
-Si bien "no funcionó", nos sirve por que sabemos que Mercado Pago puede comunicarse con nuestra aplicación.
+![Formulario de prueba con URL de ejemplo y Order marcado en Eventos recomendados](./screenshots/config.jpg)
+
+Para probarlo, tocá **Simular notificación**, elegí el evento, completá **Data ID** con el ID del recurso y tocá **Enviar**.
+
+![Simulador de prueba con Order seleccionado, campo Data ID y botón Enviar](./screenshots/simular.jpg)
+
+Revisá en la terminal que haya llegado el `POST` a `/api/mercadopago`.
+
+## Comprobar la entrega
+
+Después de un pago de prueba, abrí **Inicio → Webhooks** y seleccioná la notificación.
+
+![Historial de Webhooks con fecha, estado HTTP, acción, evento e ID del recurso](./screenshots/historial.jpg)
+
+**200 - Entregado** indica que tu aplicación recibió la notificación, no que el pago se aprobó.
+
+![Detalle de una notificación de reembolso entregada con HTTP 200](./screenshots/detalle.jpg)
+
+<details>
+<summary>¿No aparece la notificación?</summary>
+
+Revisá el entorno y el filtro de fechas.
+
+![Historial vacío y selector de fechas de Notificaciones enviadas](./screenshots/sin-envios.jpg)
+
+</details>
+
+[Capturas del historial y del detalle: Mercado Pago](https://www.mercadopago.com.ar/developers/es/docs/checkout-pro-orders/notifications).
 
 ---
 

@@ -14,7 +14,7 @@ Usando el MCP de Mercado Pago, prepará este proyecto para desarrollo:
 3. Copiá .env.example a .env.local. Completá MP_ACCESS_TOKEN con el access token de prueba y APP_URL con <URL pública>. No me muestres las credenciales y no agregues el archivo a git.
 ```
 
-El usuario de la compradora también está en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app), en la aplicación, en `Cuentas de prueba`. Lo vas a necesitar para [probar la integración](#probar-la-integración).
+El usuario de la compradora también está en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app), en [Integraciones → Cuentas de prueba](../../configuracion/cuentas-de-prueba/README.md#crear-cuentas-de-prueba). Lo vas a necesitar para [probar la integración](#probar-la-integración).
 
 ## Video
 
@@ -167,16 +167,17 @@ Cuando el pago se aprueba, Mercado Pago redirige al comprador a `success_url` y 
 
 Pero si el comprador cierra la pestaña antes de volver, nunca nos enteramos. Para eso está el webhook: Mercado Pago le avisa a nuestro servidor de cada cambio en el pago, aunque el comprador no vuelva. El webhook se [configura en el panel](../../configuracion/webhook/README.md) con el evento `Order (Mercado Pago)` y la URL `<APP_URL>/api/mercadopago`.
 
-> [!IMPORTANT]
-> Las notificaciones llegan a la aplicación dueña de las credenciales con las que creamos el pago, no a la que creaste vos. Las credenciales de prueba de Checkout Pro son las credenciales de producción de una aplicación `TestApp-…` que Mercado Pago crea en la cuenta vendedora de prueba, así que el webhook se configura en esa aplicación. Si no lo configurás, el mensaje igual aparece gracias a la vuelta del comprador.
+**A mano:** en tu cuenta principal, entrá en **Configuración de webhooks → Prueba**. Si ya hay eventos configurados, tocá **Editar**.
+
+![Configuración de webhooks de Checkout Pro en Prueba con Order seleccionado](../../configuracion/webhook/screenshots/config.jpg)
+
+Después de pagar, [comprobá la entrega](../../configuracion/webhook/README.md#comprobar-la-entrega) en **Inicio → Webhooks**.
 
 Para configurarlo con el MCP necesitás `mercadopago-mcp-test-vendedor` [autorizado con la cuenta vendedora de prueba](../../configuracion/mcp/README.md#autorizar-la-cuenta-vendedora-de-prueba). Después copiá este prompt en tu agente:
 
 ```text
 Usando el MCP de Mercado Pago, buscá con mercadopago-mcp-principal la aplicación de prueba de la vendedora que da las credenciales de prueba de mi aplicación de Checkout Pro (el "seller app ID"). Con mercadopago-mcp-test-vendedor, configurá el webhook de esa aplicación en <APP_URL>/api/mercadopago (tomá APP_URL de .env.local), en producción y en prueba, para el evento Order (Mercado Pago).
 ```
-
-A mano, iniciá sesión en el [panel de desarrolladores](https://www.mercadopago.com.ar/developers/panel/app) con la cuenta vendedora de prueba, abrí la aplicación `TestApp-…` y seguí la guía de [webhooks](../../configuracion/webhook/README.md).
 
 > [!NOTE]
 > Es importante siempre retornar un estado 200 para indicarle a Mercado Pago que la notificación fue recibida. Solo debemos retornar un estado que no sea 200 cuando hubo algún error por el cual queremos que Mercado Pago nos notifique nuevamente.
@@ -250,11 +251,15 @@ En una aplicación real deberíamos verificar la firma secreta de las notificaci
 
 Ahora vamos a intentar de hacer el flujo completo de agregar un mensaje a nuestra lista de mensajes y veamos si funciona. Abrí la aplicación en una ventana de incógnito, agregá un mensaje y pagá con `Tarjeta` usando una [tarjeta de prueba](../../configuracion/cuentas-de-prueba/README.md#tarjetas-de-prueba): como titular poné `APRO` (con DNI `12345678`) para que el pago se apruebe.
 
-En `E-mail para comprobante` poné el e-mail de la cuenta compradora de prueba. Si su usuario es `TESTUSER123456`, su e-mail es `test_user_123456@testuser.com`. Con cualquier otro e-mail Mercado Pago rechaza el pago con "Una de las partes con la que intentás hacer el pago es de prueba", porque la vendedora es de prueba y el comprador no.
+En `E-mail para comprobante` poné el e-mail de la cuenta compradora de prueba. Copialo de [Cuentas de prueba → Buyer Test User → E-mail](../../configuracion/cuentas-de-prueba/README.md#crear-cuentas-de-prueba). Con cualquier otro e-mail Mercado Pago rechaza el pago con "Una de las partes con la que intentás hacer el pago es de prueba", porque la vendedora es de prueba y el comprador no.
 
 Cuando el pago se aprueba, Mercado Pago nos devuelve solo a la aplicación, que verifica el pago y ya muestra el mensaje.
 
-![image](./screenshots/mensaje-pagado.jpg)
+![Mensaje publicado después del pago](./screenshots/mensaje-pagado.jpg)
+
+En **Inicio → Prueba → Pagos de prueba**, verificá que figure como **Procesado**.
+
+![Pago procesado en Pagos de prueba, junto a la pestaña Webhooks](../../configuracion/webhook/screenshots/pagos.jpg)
 
 Excelente, nuestro pago fue aprobado, lo verificamos y nuestro mensaje aparece en la lista ✨.
 
