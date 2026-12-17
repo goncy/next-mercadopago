@@ -5,6 +5,8 @@ Mercado Pago le manda un `POST` a tu servidor cuando cambia una operación, aunq
 - **Configuración de webhooks** (menú izquierdo): elegís la URL y los eventos.
 - **Inicio → Webhooks** (pestaña central): [comprobás si llegaron](#4-comprobá-la-entrega).
 
+![Configuración de webhooks en el menú izquierdo y Webhooks en las pestañas de Inicio](./screenshots/inicio.jpg)
+
 Podés [configurarlo con el MCP](#con-el-mcp-de-mercado-pago) o seguir los pasos a mano. En ambos casos, levantá la aplicación y [exponé el puerto local](../exponer-puerto/README.md). El túnel tiene que ser público y seguir abierto durante la prueba.
 
 ## A mano
